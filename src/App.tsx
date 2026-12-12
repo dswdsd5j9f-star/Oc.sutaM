@@ -3,6 +3,7 @@ import { CHORD_NAMES, STEPS_PER_BAR } from './audio/pattern'
 import { ChannelStrip } from './components/ChannelStrip'
 import { MasterStrip } from './components/MasterStrip'
 import { TransportBar } from './components/TransportBar'
+import { Jarvis } from './jarvis/Jarvis'
 import { useLoopPlayer } from './hooks/useLoopPlayer'
 import { gainOf } from './mix/math'
 import { mixReducer } from './mix/reducer'
@@ -59,6 +60,8 @@ export default function App() {
           onReset={() => dispatch({ type: 'resetMaster' })}
         />
       </div>
+
+      <Jarvis />
     </div>
   )
 }
