@@ -2,6 +2,8 @@
   box-sizing: border-box;
   min-height: 100vh;
   padding: 24px;
+  /* Room below the last controls so the floating Jarvis button never covers them. */
+  padding-bottom: 96px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -25,5 +27,6 @@
 @media (max-width: 480px) {
   .console {
     padding: 16px;
+    padding-bottom: 92px;
   }
 }
