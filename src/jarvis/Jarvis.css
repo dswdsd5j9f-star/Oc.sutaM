@@ -1,0 +1,215 @@
+.jarvis-fab {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  background: var(--panel-raised);
+  color: var(--text-bright);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+.jarvis-fab__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.jarvis-fab[aria-expanded='true'] { display: none; }
+
+.jarvis {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 30;
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 40px));
+  height: min(600px, calc(100dvh - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.55);
+}
+
+.jarvis__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jarvis__head > div { margin-right: auto; }
+
+.jarvis__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.jarvis__head .caption { margin: 0; }
+
+.jarvis__icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.jarvis__icon[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+
+.jarvis__log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+.jarvis__empty {
+  margin: auto 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.jarvis__msg {
+  margin: 0;
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.jarvis__msg--user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--bg);
+  border-bottom-right-radius: 4px;
+}
+
+.jarvis__msg--assistant {
+  align-self: flex-start;
+  background: var(--control);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.jarvis__typing { color: var(--text-muted); letter-spacing: 0.2em; }
+
+.jarvis__error {
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.jarvis__compose {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.jarvis textarea,
+.jarvis input {
+  flex: 1;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 11px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--well);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  resize: none;
+}
+
+.jarvis textarea:focus-visible,
+.jarvis input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.jarvis__primary {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jarvis__primary:disabled { opacity: 0.45; cursor: default; }
+
+.jarvis__ghost {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.jarvis__clear { align-self: center; height: 32px; }
+
+.jarvis__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jarvis__label { font-size: 14px; font-weight: 700; }
+
+.jarvis__hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.jarvis__row { display: flex; gap: 8px; }
+
+@media (max-width: 480px) {
+  .jarvis {
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
